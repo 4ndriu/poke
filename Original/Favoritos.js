@@ -1,3 +1,3 @@
 function Favoritos(){
-    document.getElementByid("root").INNERHTML = "Favoritos"
+    alert("Favoritos")
 }
