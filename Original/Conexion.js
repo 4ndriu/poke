@@ -1,15 +1,17 @@
 let pokemones = [];
-let totalPokes = 1025;
+let totalPokes = 1025; // cantidad total que quieres mostrar
 
-//filtro pokemones
+// =========================
+// 🔌 Funciones de conexión
+// =========================
+
+// Filtro por tipo de Pokémon
 async function conexionLista(filtrotipo) {
-
-  
-  if(filtrotipo == "All"){
+  if (filtrotipo === "All") {
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${totalPokes}`);
     const data = await res.json();
     return data.results;
-  }else{
+  } else {
     const res = await fetch(`https://pokeapi.co/api/v2/type/${filtrotipo}`);
     const data = await res.json();
     const pokemonesTipo = [];
@@ -20,7 +22,7 @@ async function conexionLista(filtrotipo) {
   }
 }
 
-// Conexión para obtener la lista de Pokémon
+// Conexión general (todos los pokémon)
 async function conexion() {
   const res = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${totalPokes}`);
   const data = await res.json();
@@ -35,12 +37,13 @@ async function General() {
   Home(pokemones);
 }
 
-General();
-
-
-async function FiltroConexion(Elfiltro){
+// Filtro dinámico
+async function FiltroConexion(Elfiltro) {
   document.getElementById("la-lista").innerHTML = "";
   pokemones = await conexionLista(Elfiltro);
-  const listaHTML = generarLista(pokemones);
+  const listaHTML = GenerarLista(pokemones);
   document.getElementById("la-lista").innerHTML = listaHTML;
 }
+
+// Ejecutar cuando el DOM esté listo
+document.addEventListener("DOMContentLoaded", General);
