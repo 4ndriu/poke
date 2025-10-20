@@ -1,3 +1,39 @@
 body{
     background: rgb(150, 10, 10)
 }
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;     /* 🔹 si no caben, bajan a otra línea */
+  justify-content: flex-start; /* 🔹 alineados a la izquierda */
+  padding: 8px;
+  background: inherit; /* usa el color de fondo del body */
+  z-index: 100;
+}
+
+/* Botones simples, sin diseño nuevo */
+nav button {
+  margin: 3px;
+  padding: 6px 10px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+/* Evita que el contenido quede tapado por la barra */
+#root {
+  margin-top: 60px;
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 600px) {
+  nav {
+    justify-content: flex-start; /* 🔹 sigue alineado a la izquierda en móvil */
+  }
+
+  nav button {
+    flex: 0 0 auto; /* 🔹 evita que se estiren o cambien de tamaño */
+  }
+}
